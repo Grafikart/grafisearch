@@ -34,7 +34,7 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Install templ
-        run: go install github.com/a-h/templ/cmd/templ@v0.3.1100
+        run: go install github.com/a-h/templ/cmd/templ@v0.3.1118
       - name: Generate templates
         run: templ generate
       - name: Run GoReleaser
