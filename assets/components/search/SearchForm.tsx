@@ -1,7 +1,7 @@
 import { type Signal, useComputed, useSignal } from "@preact/signals";
-import { useEffect, useRef } from "preact/hooks";
 import clsx from "clsx";
 import type { GenericEventHandler, KeyboardEventHandler } from "preact";
+import { useEffect, useRef } from "preact/hooks";
 import { buttonLoadingClasses } from "../ButtonIcon.tsx";
 import { SearchIcon } from "../icons.tsx";
 
@@ -13,7 +13,7 @@ type Props = {
 
 export function SearchForm({ onSearch, defaultValue, isLoading }: Props) {
   const isMultiline = useSignal(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLDivElement>(null);
 
   const onSubmit = (e: Event) => {
     e.preventDefault();
@@ -36,7 +36,7 @@ export function SearchForm({ onSearch, defaultValue, isLoading }: Props) {
 
   // Detect multiline input to add a new class on the form
   const handleInput: GenericEventHandler<HTMLDivElement> = (e) => {
-    isMultiline.value = e.currentTarget.innerText.includes("\n");
+    isMultiline.value = e.currentTarget.innerText.trim().includes("\n");
   };
 
   // Insert the right content inside the div
