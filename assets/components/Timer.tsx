@@ -80,7 +80,12 @@ export function Timer() {
   };
 
   return (
-    <div ref={timerRef} class="search-timer" style={style} onClick={reset}>
+    <div
+      ref={timerRef}
+      class="absolute inset-0 flex cursor-pointer items-center justify-end bg-linear-to-r/srgb from-timer-start to-timer-end bg-size-[calc(100%*(1-var(--progress,1)))_100%] bg-no-repeat px-4 text-3xl font-bold transition-[background-size] duration-1000 ease-linear"
+      style={style}
+      onClick={reset}
+    >
       {timeInText}
     </div>
   );

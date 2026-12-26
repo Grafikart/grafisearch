@@ -2,6 +2,7 @@ import { type Signal, useComputed, useSignal } from "@preact/signals";
 import { useEffect, useRef } from "preact/hooks";
 import clsx from "clsx";
 import type { GenericEventHandler, KeyboardEventHandler } from "preact";
+import { buttonLoadingClasses } from "../ButtonIcon.tsx";
 import { SearchIcon } from "../icons.tsx";
 
 type Props = {
@@ -11,17 +12,8 @@ type Props = {
 };
 
 export function SearchForm({ onSearch, defaultValue, isLoading }: Props) {
-  const isFocused = useSignal(false);
   const isMultiline = useSignal(false);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  const onFocus = () => {
-    isFocused.value = true;
-  };
-
-  const onBlur = () => {
-    isFocused.value = false;
-  };
 
   const onSubmit = (e: Event) => {
     e.preventDefault();
@@ -30,13 +22,10 @@ export function SearchForm({ onSearch, defaultValue, isLoading }: Props) {
 
   const className = useComputed(() =>
     clsx(
-      "search-form",
-      isFocused.value && "is-focused",
-      isMultiline.value && "is-multiline",
-      isLoading.value && "is-loading",
+      "relative z-10 flex w-full max-w-150 items-stretch border border-transparent bg-page opacity-85 shadow-[0_2px_4px_var(--color-search-shadow)] transition-[border-color,box-shadow] duration-300 [view-transition-name:search-form] focus-within:border-ink focus-within:ring-4 focus-within:ring-focus-ring focus-within:shadow-none",
+      isMultiline.value ? "self-start rounded-[20px]" : "rounded-[52px]",
     ),
   );
-  const btnClassName = useComputed(() => clsx(isLoading.value && "is-loading"));
 
   // Submit on enter (since we use a contenteditable element, we need to handle it manually)
   const handleKeyDown: KeyboardEventHandler<HTMLDivElement> = (e) => {
@@ -63,12 +52,19 @@ export function SearchForm({ onSearch, defaultValue, isLoading }: Props) {
         role="textbox"
         contentEditable
         autoFocus
-        onFocus={onFocus}
-        onBlur={onBlur}
+        class="w-full bg-transparent p-4 text-ink outline-none"
         onKeyDown={handleKeyDown}
         onInput={handleInput}
       />
-      <button type="submit" className={btnClassName} tabIndex={-1}>
+      <button
+        type="submit"
+        aria-busy={isLoading.value}
+        class={clsx(
+          "relative mx-[0.3rem] mt-2 flex aspect-square h-full shrink-0 cursor-pointer items-center justify-center pr-2 text-accent transition-colors duration-300 hover:text-ink focus:text-ink [&>svg]:transition-opacity [&>svg]:duration-300",
+          buttonLoadingClasses,
+        )}
+        tabIndex={-1}
+      >
         <SearchIcon />
       </button>
     </form>

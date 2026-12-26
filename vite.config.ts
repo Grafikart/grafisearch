@@ -1,4 +1,5 @@
 import { defineConfig, lazyPlugins } from "vite-plus";
+import tailwindcss from "@tailwindcss/vite";
 import preact from "@preact/preset-vite";
 
 // https://vitejs.dev/config/
@@ -9,7 +10,7 @@ export default defineConfig({
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },
   },
-  plugins: lazyPlugins(() => [preact()]),
+  plugins: lazyPlugins(() => [preact(), tailwindcss()]),
   server: {
     port: 3000,
     cors: true,

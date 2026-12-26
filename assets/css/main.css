@@ -1,49 +1,58 @@
-@layer base, theme;
+@import "tailwindcss";
 
-@import "reset.css" layer(base);
-@import "btn.css" layer(theme);
-@import "search.css" layer(theme);
+@theme {
+  --font-sans: "Inter", Helvetica, sans-serif;
+  --color-ink: #a9b1d6;
+  --color-focus-ring: #a9b1d63d;
+  --color-page: #0d0e16;
+  --color-divider: #191d2d;
+  --color-visited-link: #bb9af7;
+  --color-result-url: #9ece6a;
+  --color-accent: #7aa2f7;
+  --color-outline: #303246;
+  --color-surface-hover: #12141f;
+  --color-header-start: #2736a8bb;
+  --color-header-end: #131f78bb;
+  --color-timer-start: #7aa2f782;
+  --color-timer-end: #7aa2f7e3;
+  --color-search-shadow: rgb(0 0 0 / 30%);
+  --color-favicon: #fff;
+}
 
-@layer base {
-  :root {
-    --color: #a9b1d6;
-    --colorLight: #a9b1d63d;
-    --background: #0d0e16;
-    --backgroundLight: #191d2d;
-    --visited: #bb9af7;
-    --link: #9ece6a;
-    --title: #7aa2f7;
-    --border: #303246;
-    --backgroundHover: #12141f;
-    --padding: 1rem;
-  }
+@utility overlay {
+  --z: 2;
 
-  body {
-    margin: 0;
-    padding: 0;
-    color: var(--color);
-    font-size: 16px;
-    font-family: "Inter", Helvetica, sans-serif;
-    line-height: 1.4;
-    background: var(--background) center center / cover no-repeat fixed;
-  }
-
-  a {
-    text-decoration: none;
-    color: var(--title);
-  }
-
-  a:hover {
+  &:hover,
+  &:focus {
+    outline: none;
     text-decoration: underline;
   }
 
-  a:visited {
-    color: var(--visited);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.6rem;
   }
 
-  p {
-    margin: 0;
-    padding: 0;
-    line-height: 1.4;
+  &::before {
+    z-index: -1;
+  }
+
+  &:hover::before,
+  &:focus::before {
+    border-radius: 0.2rem;
+    border: solid 1px var(--color-focus-ring);
+    background: var(--color-surface-hover);
+  }
+
+  &::after {
+    z-index: 2;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-page bg-cover bg-fixed bg-center bg-no-repeat font-sans text-base leading-snug text-ink [&.has-results]:bg-none!;
   }
 }
