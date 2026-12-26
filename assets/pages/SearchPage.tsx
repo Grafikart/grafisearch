@@ -24,11 +24,7 @@ export function SearchPage() {
   return (
     <>
       <header class="sticky inset-x-0 top-0 z-10 mb-8 flex items-center justify-center gap-4 p-4 min-[900px]:px-12 [.has-results_&]:h-20 [.has-results_&]:justify-start [.has-results_&]:bg-linear-45/srgb [.has-results_&]:from-header-start [.has-results_&]:to-header-end [.has-results_&]:backdrop-blur-[3px]">
-        <SearchForm
-          onSearch={onSearch}
-          defaultValue={query}
-          isLoading={isFetching}
-        />
+        <SearchForm onSearch={onSearch} defaultValue={query} isLoading={isFetching} />
         {component.value}
         <Timer />
       </header>

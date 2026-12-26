@@ -19,11 +19,7 @@ export function SearchItem({ result }: { result: SearchResult }) {
     thumbnail = result.thumbnail ?? youtubeThumbnail(result.url);
     return (
       <article class="grid grid-cols-[125px_1fr] relative gap-2 items-stretch">
-        <img
-          class="aspect-video rounded-md object-cover w-full"
-          src={thumbnail ?? ""}
-          alt=""
-        />
+        <img class="aspect-video rounded-md object-cover w-full" src={thumbnail ?? ""} alt="" />
         <div class="flex flex-col gap-y-1 h-full">
           <div class="text-xs/tight flex items-center gap-2">
             <img class="size-4 object-cover" src={favicon} alt="" />
@@ -37,9 +33,7 @@ export function SearchItem({ result }: { result: SearchResult }) {
               __html: result.title.replace("- YouTube", ""),
             }}
           />
-          <div class="truncate text-xs/tight text-result-url mt-auto">
-            {result.author}
-          </div>
+          <div class="truncate text-xs/tight text-result-url mt-auto">{result.author}</div>
         </div>
       </article>
     );
@@ -84,9 +78,7 @@ export function SearchItem({ result }: { result: SearchResult }) {
               >
                 {link.title}
               </a>
-              {link.description && (
-                <span class="line-clamp-2 text-ink">{link.description}</span>
-              )}
+              {link.description && <span class="line-clamp-2 text-ink">{link.description}</span>}
             </div>
           ))}
         </div>
