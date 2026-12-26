@@ -1,4 +1,4 @@
-import { setTimerInfo } from "../../components/Timer.tsx";
+import { setTimerInfo } from "/components/Timer.tsx";
 
 /**
  * Handle !t and !c bangs

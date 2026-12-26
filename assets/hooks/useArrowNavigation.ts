@@ -1,5 +1,5 @@
 import { useEffect } from "preact/hooks";
-import { SearchItemClassName } from "../components/search/SearchItem";
+import { SearchItemClassName } from "/components/search/SearchItem";
 
 /**
  * Add arrow navigation inside the search result

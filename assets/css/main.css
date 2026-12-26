@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source "../../templates/**/*.templ";
+
 @theme {
   --font-sans: "Inter", Helvetica, sans-serif;
   --color-ink: #a9b1d6;

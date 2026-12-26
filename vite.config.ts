@@ -11,6 +11,9 @@ export default defineConfig({
     options: { typeAware: true, typeCheck: true },
   },
   plugins: lazyPlugins(() => [preact(), tailwindcss()]),
+  resolve: {
+    tsconfigPaths: true,
+  },
   server: {
     port: 3000,
     cors: true,

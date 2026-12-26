@@ -2,9 +2,9 @@ import { useSignal } from "@preact/signals";
 import { type ComponentChild } from "preact";
 import { type LocationHook } from "preact-iso";
 import { useEffect } from "preact/hooks";
-import { withViewTransition } from "../functions/dom.ts";
-import { jsonFetch } from "../functions/http.ts";
-import { matchMiddlewares } from "../functions/middleware/middlewares.tsx";
+import { withViewTransition } from "/functions/dom.ts";
+import { jsonFetch } from "/functions/http.ts";
+import { matchMiddlewares } from "/functions/middleware/middlewares.tsx";
 
 type SearchResultLink = {
   title: string;

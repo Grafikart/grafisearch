@@ -1,7 +1,7 @@
 import clsx from "clsx";
-import { domainName } from "../../functions/string.ts";
-import { youtubeThumbnail } from "../../functions/youtube.ts";
-import { SearchResult } from "../../hooks/useSearchResults.tsx";
+import { domainName } from "/functions/string.ts";
+import { youtubeThumbnail } from "/functions/youtube.ts";
+import { SearchResult } from "/hooks/useSearchResults.tsx";
 
 export const SearchItemClassName = "search-result" as const;
 

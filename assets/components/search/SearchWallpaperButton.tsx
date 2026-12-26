@@ -1,7 +1,7 @@
 import { useSignal } from "@preact/signals";
-import { ButtonIcon } from "../ButtonIcon.tsx";
-import { WallpaperIcon } from "../icons.tsx";
-import { jsonFetch } from "../../functions/http.ts";
+import { ButtonIcon } from "/components/ButtonIcon.tsx";
+import { WallpaperIcon } from "/components/icons.tsx";
+import { jsonFetch } from "/functions/http.ts";
 
 const storageKey = "grafisearch-wallpaper";
 const baseWallpaper = "/images/wallpaper.jpg";

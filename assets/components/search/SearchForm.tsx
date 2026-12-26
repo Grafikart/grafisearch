@@ -2,8 +2,8 @@ import { type Signal, useComputed, useSignal } from "@preact/signals";
 import clsx from "clsx";
 import type { GenericEventHandler, KeyboardEventHandler } from "preact";
 import { useEffect, useRef } from "preact/hooks";
-import { buttonLoadingClasses } from "../ButtonIcon.tsx";
-import { SearchIcon } from "../icons.tsx";
+import { buttonLoadingClasses } from "/components/ButtonIcon.tsx";
+import { SearchIcon } from "/components/icons.tsx";
 
 type Props = {
   onSearch: (query: string) => void;

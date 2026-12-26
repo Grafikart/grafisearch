@@ -1,12 +1,12 @@
 import { Fragment } from "preact";
 import { useLocation } from "preact-iso";
-import { Timer } from "../components/Timer.tsx";
-import { SearchForm } from "../components/search/SearchForm.tsx";
-import { SearchItem } from "../components/search/SearchItem.tsx";
-import { SearchWallpaperButton } from "../components/search/SearchWallpaperButton.tsx";
-import { withViewTransition } from "../functions/dom.ts";
-import { useArrowNavigation } from "../hooks/useArrowNavigation.ts";
-import { SearchResult, useSearchResults } from "../hooks/useSearchResults.tsx";
+import { Timer } from "/components/Timer.tsx";
+import { SearchForm } from "/components/search/SearchForm.tsx";
+import { SearchItem } from "/components/search/SearchItem.tsx";
+import { SearchWallpaperButton } from "/components/search/SearchWallpaperButton.tsx";
+import { withViewTransition } from "/functions/dom.ts";
+import { useArrowNavigation } from "/hooks/useArrowNavigation.ts";
+import { SearchResult, useSearchResults } from "/hooks/useSearchResults.tsx";
 
 export function SearchPage() {
   const location = useLocation();

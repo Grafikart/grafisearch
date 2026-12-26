@@ -1,7 +1,7 @@
 import { signal, useComputed, useSignal, useSignalEffect } from "@preact/signals";
 import { useRef } from "preact/hooks";
-import { secondsToString } from "../functions/time.ts";
-import { withViewTransition } from "../functions/dom.ts";
+import { secondsToString } from "/functions/time.ts";
+import { withViewTransition } from "/functions/dom.ts";
 
 type TimerInfo = { start: number } | { end: number; duration: number } | null;
 
