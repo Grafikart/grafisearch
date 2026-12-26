@@ -50,9 +50,3 @@
     z-index: 2;
   }
 }
-
-@layer base {
-  body {
-    @apply bg-page bg-cover bg-fixed bg-center bg-no-repeat font-sans text-base leading-snug text-ink [&.has-results]:bg-none!;
-  }
-}

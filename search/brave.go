@@ -115,17 +115,21 @@ func extractVideos(root *goquery.Selection) []SearchResult {
 			continue
 		}
 
+		img := card.Find("img").AttrOr("src", "")
+
 		content := card.Find(".enrichment-card-content").First()
 		title := strings.TrimSpace(content.Find(".enrichment-card-site + div").First().Text())
 		if title == "" {
 			continue
 		}
 		results = append(results, SearchResult{
-			URL:      href,
-			Title:    html.EscapeString(title),
-			Domain:   link.Hostname(),
-			SiteName: strings.TrimSpace(content.Find(".enrichment-card-site span").First().Text()),
-			Author:   strings.TrimSpace(content.Find(".enrichment-card-metadata span").First().Text()),
+			URL:       href,
+			Title:     html.EscapeString(title),
+			Domain:    link.Hostname(),
+			SiteName:  strings.TrimSpace(content.Find(".enrichment-card-site span").First().Text()),
+			Author:    strings.TrimSpace(content.Find(".enrichment-card-metadata span").First().Text()),
+			Thumbnail: img,
+			Type:      "video",
 		})
 	}
 	return results

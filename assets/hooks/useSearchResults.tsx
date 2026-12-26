@@ -20,7 +20,9 @@ export type SearchResult = {
   author?: string;
   related?: SearchResultLink[];
   siteName?: string;
-  breadcrumb?: string[]
+  breadcrumb?: string[];
+  type?: string;
+  thumbnail?: string;
 };
 
 const baseTitle = "GrafiSearch";
