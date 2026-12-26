@@ -7,12 +7,15 @@ templ Layout(title string) {
 			<meta charset="UTF-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 			<link rel="icon" type="image/png" href="/favicon.png" />
+			<link rel="preconnect" href="https://fonts.googleapis.com"/>
+			<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+			<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap"/>
 			<title>{ title }</title>
 			if ctx.Value("assets") != nil {
 				@templ.Raw(ctx.Value("assets").(string))
 			}
 		</head>
-		<body>
+		<body class="bg-page bg-cover bg-fixed bg-center bg-no-repeat font-sans text-base leading-snug text-ink [&.has-results]:bg-none!">
 			{ children... }
 		</body>
 	</html>

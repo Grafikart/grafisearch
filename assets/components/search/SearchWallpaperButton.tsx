@@ -1,8 +1,7 @@
-import { useComputed, useSignal } from "@preact/signals";
+import { useSignal } from "@preact/signals";
 import { ButtonIcon } from "../ButtonIcon.tsx";
 import { WallpaperIcon } from "../icons.tsx";
 import { jsonFetch } from "../../functions/http.ts";
-import clsx from "clsx";
 
 const storageKey = "grafisearch-wallpaper";
 const baseWallpaper = "/images/wallpaper.jpg";
@@ -60,10 +59,12 @@ export function SearchWallpaperButton() {
     }
   };
 
-  const className = useComputed(() => clsx("search-wallpaper", isLoading.value && "is-loading"));
-
   return (
-    <ButtonIcon onClick={toggleWallpaper} className={className.value}>
+    <ButtonIcon
+      onClick={toggleWallpaper}
+      isLoading={isLoading.value}
+      className="absolute top-4 right-4 z-20 opacity-0 transition-opacity duration-300 after:absolute after:-inset-4 after:rounded-full hover:opacity-100 focus-visible:opacity-100"
+    >
       <WallpaperIcon />
     </ButtonIcon>
   );
