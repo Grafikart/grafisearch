@@ -38,7 +38,12 @@ func GetBraveResults(ctx context.Context, q string) ([]SearchResult, error) {
 			continue
 		}
 		a := item.Find("a")
-		title := item.Find(".title").First()
+		title := utils.StringOrEmpty(item.Find(".title").First().Html())
+
+		if title == "" {
+			continue
+		}
+
 		desc := item.Find(".snippet-description")
 		link := a.AttrOr("href", "")
 		cite := item.Find(".snippet-url").First().Text()
@@ -83,7 +88,7 @@ func GetBraveResults(ctx context.Context, q string) ([]SearchResult, error) {
 			}
 			result := SearchResult{
 				URL:        link,
-				Title:      utils.StringOrEmpty(title.Html()),
+				Title:      title,
 				Desc:       utils.StringOrEmpty(desc.Html()),
 				Domain:     domain,
 				Breadcrumb: breadcrumb,
@@ -95,10 +100,7 @@ func GetBraveResults(ctx context.Context, q string) ([]SearchResult, error) {
 	}
 
 	// Extract videos
-	videos := extractVideos(doc.Find(".video-cluster-grid"))
-	if len(videos) > 0 {
-		results = utils.InsertSlice(results, videos[:min(5, len(videos))], min(2, len(results)))
-	}
+	results = append(results, extractVideos(doc.Find(".video-cluster-grid"))...)
 
 	return results, err
 }

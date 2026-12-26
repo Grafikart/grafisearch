@@ -1,11 +1,12 @@
 import { useLocation } from "preact-iso";
 import { withViewTransition } from "../functions/dom.ts";
-import { useSearchResults } from "../hooks/useSearchResults.tsx";
+import { SearchResult, useSearchResults } from "../hooks/useSearchResults.tsx";
 import { Timer } from "../components/Timer.tsx";
 import { SearchForm } from "../components/search/SearchForm.tsx";
 import { SearchItem } from "../components/search/SearchItem.tsx";
 import { SearchWallpaperButton } from "../components/search/SearchWallpaperButton.tsx";
 import { useArrowNavigation } from "../hooks/useArrowNavigation.ts";
+import { Fragment } from "preact";
 
 export function SearchPage() {
   const location = useLocation();
@@ -30,16 +31,38 @@ export function SearchPage() {
       {showWallpaperSwitcher && <SearchWallpaperButton />}
       <main class="relative grid grid-cols-1 transition-all duration-300 min-[900px]:grid-cols-2">
         {columns.value.map((column, index) => (
-          <div
-            class="search-column grid grid-cols-1 content-start gap-8 border-r border-divider px-4 last:border-r-0 min-[900px]:px-12"
-            key={index}
-          >
-            {column.map((result, k) => (
-              <SearchItem result={result} key={k} />
-            ))}
-          </div>
+          <SerpColumn key={index} items={column} />
         ))}
       </main>
     </>
   );
+}
+
+function SerpColumn({ items }: { items: SearchResult[] }) {
+  const [basicItems, videos] = items.reduce((acc, item) => {
+    if (isYoutubeUrl(item)) {
+      acc[1].push(item)
+    } else {
+      acc[0].push(item)
+    }
+    return acc;
+  }, [[], []] as [SearchResult[], SearchResult[]])
+  return <div
+    class="@container search-column grid grid-cols-1 content-start gap-8 border-r border-divider px-4 last:border-r-0 min-[900px]:px-12"
+  >
+    {basicItems.map((item, k) => (
+      <Fragment key={k}>
+        <SearchItem result={item} key={k} />
+        {k === 1 && videos.length > 0 && <div class="grid @lg:grid-cols-2 gap-4">
+          {videos.map((video, k) => (
+            <SearchItem key={k} result={video} />
+          ))}
+        </div>}
+      </Fragment>
+    ))}
+  </div>
+}
+
+function isYoutubeUrl(r: SearchResult): boolean {
+  return r.url.startsWith("https://www.youtube.com/watch");
 }
