@@ -11,7 +11,7 @@ export function SearchItem({ result }: { result: SearchResult }) {
   const siteName = result.siteName ?? domainName(result.url);
   let description = result.desc;
   let thumbnail: string | null = null;
-  let source = result.url.replace("https://", "").replace("www.", "").replace(/\/$/, "");
+  let source = result.breadcrumb ? result.breadcrumb.join('/') : result.url.replace("https://", "").replace("www.", "").replace(/\/$/, "");
 
   if (isYoutubeURL) {
     source = result.author ? result.author.replace("YouTube · ", "") : "YouTube";
@@ -40,8 +40,11 @@ export function SearchItem({ result }: { result: SearchResult }) {
       {hasRelated && (
         <div class="search-result__related">
           {result.related!.map((link) => (
-            <a rel="noopener noreferrer" href={link.url}>
-              {link.title}
+            <a key={link.url} rel="noopener noreferrer" href={link.url}>
+              <span class="search-result__related-title">{link.title}</span>
+              {link.description && (
+                <span class="search-result__related-desc">{link.description}</span>
+              )}
             </a>
           ))}
         </div>

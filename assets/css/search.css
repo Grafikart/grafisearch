@@ -269,22 +269,38 @@ body.has-results {
 }
 
 .search-result__related {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem 2rem;
+  width: 100%;
+  max-width: 32rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
 
   a {
     position: relative;
     z-index: 3;
+    color: var(--title);
+  }
+
+  a:visited {
+    color: var(--visited);
   }
 }
 
-.search-result__related em {
-  position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: 1fr;
-  margin-top: 0.5em;
-  font-size: 0.9em;
+.search-result__related-title {
+  display: block;
+  font-weight: 600;
+}
+
+.search-result__related-desc {
+  color: var(--color);
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .search-result__img {

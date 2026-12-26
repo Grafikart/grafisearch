@@ -8,6 +8,7 @@ import { matchMiddlewares } from "../functions/middleware/middlewares.tsx";
 
 type SearchResultLink = {
   title: string;
+  description?: string;
   url: string;
 };
 
@@ -19,6 +20,7 @@ export type SearchResult = {
   author?: string;
   related?: SearchResultLink[];
   siteName?: string;
+  breadcrumb?: string[]
 };
 
 const baseTitle = "GrafiSearch";
