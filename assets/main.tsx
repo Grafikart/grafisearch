@@ -7,7 +7,8 @@ import { NotFound } from "./pages/NotFound.tsx";
 
 const App = () => (
   <ErrorBoundary>
-    <LocationProvider>
+    {/* Let the browser navigate to API endpoints so it can follow server redirects. */}
+    <LocationProvider scope={/^(?!\/api(?:[/?#]|$))/}>
       <Router>
         <Route path="/" component={SearchPage} />
         <Route path="/404" component={NotFound} />
